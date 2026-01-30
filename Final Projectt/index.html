@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تنسيق المساعدات الإنسانية - غزة</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="sticky-top bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="#home">
+                    <i class="fas fa-hands-helping text-primary me-2"></i>
+                    <span class="fw-bold">منصة غزة للإغاثة</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services">الخدمات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#aid-distribution">نقاط التوزيع</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#statistics">الإحصائيات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#media">الوسائط</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">اتصل بنا</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Landing Page / Home -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container text-center text-white">
+            <h1 class="display-4 fw-bold mb-4">منصة تنسيق المساعدات الإنسانية</h1>
+            <p class="lead mb-5">نظمن ونسق جهود الإغاثة في غزة - وصول المساعدات للمستحقين بفعالية وشفافية</p>
+            <button class="btn btn-primary btn-lg me-3" onclick="scrollToSection('aid-distribution')">
+                <i class="fas fa-map-marker-alt me-2"></i>نقاط التوزيع
+            </button>
+            <button class="btn btn-outline-light btn-lg" onclick="showRequestForm()">
+                <i class="fas fa-hands-helping me-2"></i>اطلب مساعدة
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">خدماتنا</h2>
+                <p class="lead">نقدم مختلف أنواع المساعدات الإنسانية</p>
+            </div>
+            <div class="row g-4" id="services-container">
+                <!-- Services will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Aid Distribution Section -->
+    <section id="aid-distribution" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">نقاط التوزيع</h2>
+                <p class="lead">اعرف أماكن توزيع المساعدات في مختلف مناطق غزة</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="text-center mb-4">
+                <button class="btn btn-outline-primary me-2 mb-2 filter-btn" data-area="all">جميع المناطق</button>
+                <button class="btn btn-outline-primary me-2 mb-2 filter-btn" data-area="الشمال">شمال غزة</button>
+                <button class="btn btn-outline-primary me-2 mb-2 filter-btn" data-area="غزة">مدينة غزة</button>
+                <button class="btn btn-outline-primary me-2 mb-2 filter-btn" data-area="الوسطى">وسط غزة</button>
+                <button class="btn btn-outline-primary me-2 mb-2 filter-btn" data-area="خان يونس">خان يونس</button>
+                <button class="btn btn-outline-primary mb-2 filter-btn" data-area="رفح">رفح</button>
+            </div>
+
+            <!-- Search Box -->
+            <div class="row mb-4">
+                <div class="col-md-6 mx-auto">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="search-input" placeholder="ابحث عن نقطة توزيع...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distribution Points Table -->
+            <div class="table-responsive">
+                <table class="table table-hover" id="distribution-table">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>#</th>
+                            <th>الموقع</th>
+                            <th>المنطقة</th>
+                            <th>نوع المساعدة</th>
+                            <th>مواعيد العمل</th>
+                            <th>الحالة</th>
+                            <th>تفاصيل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="distribution-points">
+                        <!-- Data will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">الإحصائيات</h2>
+                <p class="lead">أرقام تعكس واقع الإغاثة على الأرض</p>
+            </div>
+            <div class="row g-4" id="stats-container">
+                <!-- Stats will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">الوسائط</h2>
+                <p class="lead">صور وفيديوهات من الميدان</p>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="video-container">
+                        <video class="w-100 rounded shadow" controls poster="assets/images/video-poster.jpg">
+                            <source src="assets/video/aid-distribution.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Gallery -->
+            <div class="row g-4" id="gallery-container">
+                <!-- Gallery images will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <h3 class="card-title text-center mb-4">تواصل معنا</h3>
+                            <form id="contact-form">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">الاسم الكامل</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message-type" class="form-label">نوع الرسالة</label>
+                                    <select class="form-select" id="message-type" required>
+                                        <option value="">اختر النوع</option>
+                                        <option value="request">طلب مساعدة</option>
+                                        <option value="volunteer">تطوع</option>
+                                        <option value="info">استفسار</option>
+                                        <option value="complaint">شكوى</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">الرسالة</label>
+                                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>إرسال الرسالة
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Form Modal -->
+    <div class="modal fade" id="requestModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">طلب مساعدة عاجلة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="request-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">رقم الهوية</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">المنطقة</label>
+                                <select class="form-select" required>
+                                    <option value="">اختر المنطقة</option>
+                                    <option value="الشمال">شمال غزة</option>
+                                    <option value="غزة">مدينة غزة</option>
+                                    <option value="الوسطى">وسط غزة</option>
+                                    <option value="خان يونس">خان يونس</option>
+                                    <option value="رفح">رفح</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نوع المساعدة المطلوبة</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="food" id="food">
+                                <label class="form-check-label" for="food">مواد غذائية</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="medical" id="medical">
+                                <label class="form-check-label" for="medical">مساعدة طبية</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="shelter" id="shelter">
+                                <label class="form-check-label" for="shelter">مأوى</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="water" id="water">
+                                <label class="form-check-label" for="water">مياه</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">عدد أفراد الأسرة</label>
+                            <input type="number" class="form-control" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ملاحظات إضافية</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="submitRequest()">تقديم الطلب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تفاصيل نقطة التوزيع</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="details-content">
+                    <!-- Details will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-hands-helping me-2"></i>منصة غزة للإغاثة</h5>
+                    <p>نسخر التكنولوجيا لتنسيق جهود الإغاثة الإنسانية</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
